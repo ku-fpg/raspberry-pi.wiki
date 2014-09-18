@@ -15,6 +15,7 @@
 
   - House Update to GHC 6.8.2 - 2008 :
      + [Haskell cafe discussion on update - see next to last post](https://groups.google.com/forum/#!topic/fa.haskell/Cc-L33NyD3w)
+     + [Haskell Wiki Page](http://www.haskell.org/haskellwiki/House) - Contains link to new version 'lighthouse'
 
 * Kinetic Operating System - 2007 :
   - [Kinetic Overview](http://intoverflow.wordpress.com/kinetic/)
@@ -28,5 +29,4 @@
 
 * NetBSD Sound Drivers in Haskell - 2014
   - [ICFP 2014 Paper](http://metasepi.org/doc/metasepi-icfp2014.pdf)
-
 

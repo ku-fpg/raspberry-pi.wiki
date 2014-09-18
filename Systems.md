@@ -3,6 +3,8 @@
 * [Marquette Embedded XINU OS project - Raspberry Pi Port](http://xinu.mscs.mu.edu/Raspberry_Pi)
 * [Embedded XINU PI USB Driver information](http://xinu.mscs.mu.edu/Synopsys_DesignWare_High-Speed_USB_2.0_On-The-Go_Controller)
 * [UBoot for Raspberry Pi](http://elinux.org/RPi_U-Boot)
+* [RISC OS for Raspberry Pi](http://www.raspberrypi.org/risc-os-for-raspberry-pi/) - [RISC OS Main page](https://www.riscosopen.org/content/)
+* [Raspberry Pi Linux - USB Issues ](http://www.raspberrypi.org/forums/viewtopic.php?f=28&t=53832)
 
 # Bare Metal Programming Links
 * [Raspberry Pi Forums Bare Metal Topic](http://www.raspberrypi.org/forums/viewforum.php?f=72): Contains a sticky Bare Metal resources thread and other topics

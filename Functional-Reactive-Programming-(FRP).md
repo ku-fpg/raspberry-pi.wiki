@@ -11,3 +11,4 @@
 * [reactive Wiki Page](http://www.haskell.org/haskellwiki/Reactive) - Framework which empahsizes continuous model.
 * [reactive-banana Wiki Page](http://www.haskell.org/haskellwiki/Reactive-banana) Newer framework based on reactive - Has graphics adpaters for WxWidgets and SDL
 * [Yampa Wiki Page](http://www.haskell.org/haskellwiki/Yampa) - DSL for Hybrid (continuous and discrete)
+* [Netwire Wiki Page](http://www.haskell.org/haskellwiki/Netwire) - Alternate style Framework which claims to be better "If you can sensibly break your application down into frames"

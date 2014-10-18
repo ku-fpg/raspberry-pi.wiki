@@ -23,6 +23,7 @@
 * Edit mk/build.mk and uncomment the line with `BuildFlavour = perf-cross`
 
 # Get Raspberry Pi Libraries
+* The Raspberry Pi was setup with Raspbian version September 2014.
 * On the Raspberry Pi install ncurses-dev:  
 `sudo apt-get install ncurses-dev` 
 * Copy the RootFS from the Raspberry Pi to the build machine for required libraries (where PI_ADDR in the rsync command is the IP address of your Pi):  

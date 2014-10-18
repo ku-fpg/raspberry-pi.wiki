@@ -1,0 +1,23 @@
+# Install required Tools
+* Install required packages including Haskell Platform 7.4 on Pi:  
+`sudo apt-get install haskell-platform git autoconf automake libtool make libgmp-dev ncurses-dev g++ llvm`
+* The default ARM linker does not work with all phases.  Install the gold linker, which is used for some phases but not all:  
+`sudo apt-get install binutils.gold`
+* Make sure that after the above install, /usr/bin/ld is still symlinked to /usr/bin/ld-bfd , and if not relink.
+* Install two required Haskell packages:  
+`cabal update`  
+`cabal install alex happy`  
+
+# Download and Configure GHC Source
+* Create working directory for build:  
+`mkdir ~/ghc`  
+* Download GHC 7.8.3 source package (ghc-7.8.3-src.tar.bz2) and unzip into working directory.
+* Configure the GHC Build with the following:  
+`cd ~/ghc/ghc-7.8.3`  
+`./configure --with-ghc=/usr/bin/ghc`  
+`cp mk/build.mk.sample mk/build.mk`
+* Edit mk/build.mk and uncomment the line with `BuildFlavour = quick-llvm` for a faster build, or  `BuildFlavour = perf-llvm` for a better runtime performance build.  
+
+# Build Cross Compiler
+* Because of the aforementioned issue with the ARM linkers, a special build script is needed to use the correct linker at the correct phase.
+* Download build script from https://gist.githubusercontent.com/bgamari/9399430/raw/build-ghc-arm.sh and place it in ~/ghc/ghc-7.8.3 .

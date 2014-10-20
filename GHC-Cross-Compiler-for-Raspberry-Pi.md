@@ -16,9 +16,9 @@
 
 # Get GHC Source
 * Download GHC tarball (ghc-7.8.3-src.tar.bz2) into working directory and unzip:
-* Configure the GHC build using the following commands:  
+* Configure the GHC build using the following commands: (This will configure the build such that it uses the installed Raspberry Pi cross tools, and installs the GHC cross tools in /usr/local/haskell/ghc-7.8.3-arm.  
 `cd ~/raspberrypi/ghc-7.8.3`
-`./configure --target=arm-linux-gnueabihf --enable-unregisterised --with-gcc=arm-linux-gnueabihf-gcc`  
+`./configure --target=arm-linux-gnueabihf --with-gcc=arm-linux-gnueabihf-gcc --prefix=/usr/local/haskell/ghc-7.8.3-arm`  
 `cp mk/build.mk.sample mk/build.mk`  
 * Edit mk/build.mk and uncomment the line with `BuildFlavour = perf-cross`
 
@@ -66,5 +66,11 @@
 `make`
 * When the build finishes, the cross compiler will be available at:  
 `~/raspberrypi/ghc-7.8.3/inplace/bin/ghc-stage1`
+* Install the build cross compiler:  
+`sudo make install`
+* The install binary directory, `/usr/local/haskell/ghc-7.8.3-arm/bin` should be added to your shell path so that the compiler and tools are available.
 
-# TODO: Instructions for install and package cross-install
+# Package cross-install
+* The following sequence of commands is an example of setting up the cabal sandbox and issuing the proper cabal command to build and install the package package with the cross compiler.  
+`cabal sandbox init`  
+`cabal --with-ghc=arm-unknown-linux-gnueabihf-ghc --with-ghc-pkg=arm-unknown-linux-gnueabihf-ghc-pkg --with-ld=arm-linux-gnueabihf-ld install random`

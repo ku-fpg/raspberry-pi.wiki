@@ -27,4 +27,4 @@
 `chmod ugo+rx build-ghc-arm.sh`  
 `./build-ghc-arm.sh`  
 * When the build completes (on my B+, this took 16-20 hours for the quick-llvm build, and TBD for the perf-llvm build), then the compiler can be installed on the Raspberry Pi with:  
-`make install`  
+`sudo make install`  

@@ -4,6 +4,8 @@
 `sudo apt-get install llvm`
 * Install ghc from from distribution repository (On Linux Mint, this is currently 7.6.3):  
 `sudo apt-get install haskell-platform`
+* Install ncurses:
+`sudo apt-get install ncurses-dev`
 
 # Get Raspberry Pi Tools
 * Create directory for cross compiler build and change into it:  
@@ -58,7 +60,7 @@
 * Rename the original and link in the rootfs copied from the Pi:  
 `cd ~/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/../arm-linux-gnueabihf`  
 `mv libc libc.orig`  
-`ln ~/raspberrypi/rootfs libc`  
+`ln -s ~/raspberrypi/rootfs libc`  
 
 # Perform the cross compile
 * Start the build with:

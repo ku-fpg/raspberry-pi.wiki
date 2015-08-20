@@ -76,3 +76,20 @@
 * The following sequence of commands is an example of setting up the cabal sandbox and issuing the proper cabal command to build and install the package package with the cross compiler.  
 `cabal sandbox init`  
 `cabal --with-ghc=arm-unknown-linux-gnueabihf-ghc --with-ghc-pkg=arm-unknown-linux-gnueabihf-ghc-pkg --with-ld=arm-linux-gnueabihf-ld install random`
+* Some packages (notably `directory`) use the `hsc2hs` preprocessor and thus require some special handling. You may want to use the below as `cabal.config` file in the directory containing your sandbox:
+```
+jobs: 1
+
+compiler: ghc
+with-compiler: arm-unknown-linux-gnueabihf-ghc
+with-hc-pkg:   arm-unknown-linux-gnueabihf-ghc-pkg
+configure-option: --host=arm-linux-gnueabihf
+
+program-locations
+  gcc-location:   arm-linux-gnueabihf-gcc
+  ld-location:    arm-linux-gnueabihf-ld
+  strip-location: arm-linux-gnueabihf-strip
+
+program-default-options
+  hsc2hs-options: -x
+```

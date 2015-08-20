@@ -6,6 +6,11 @@
 `sudo apt-get install haskell-platform`
 * Install ncurses:
 `sudo apt-get install ncurses-dev`
+* Some notes:
+    + ghc-7.6 has a bug preventing building a cross-compiling ghc-7.10.2. Please use 7.10.2 for building the cross-compiler.
+    + llvm-3.5 has a bug regarding the ghc calling convention. Please use llvm-3.5.2 or llvm-3.6 or higher.
+    + (Gentoo specific) The Raspberry Pi tools that we will use are dynamically linked to 32-bit zlib, so if your host is 64-bit, you need
+`echo "sys-libs/zlib abi_x86_32" >> /etc/portage/package.use/ghc-crossdev-rpi`
 
 # Get Raspberry Pi Tools
 * Create directory for cross compiler build and change into it:  

@@ -5,16 +5,16 @@
   * Install llvm:
 
     ```sh
-    sudo apt-get install llvm
+    sudo apt-get install llvm-3.5 llvm-3.5-tools
     ```
 
-  * Install ghc from from distribution repository (On Linux Mint, this is currently 7.6.3):
+  * Install ghc from from distribution repository:
 
     ```sh
     sudo apt-get install haskell-platform
     ```
 
-  * Install ncurses:
+  * Because ghci uses it (and even though the ghci you build will be kind of useless), you'll need to install ncurses:
 
     ```sh
     sudo apt-get install ncurses-dev
@@ -22,9 +22,16 @@
 
   * Some notes:
 
-      + ghc-7.6 has a bug preventing building a cross-compiling ghc-7.10.2. Please use 7.10.2 for building the cross-compiler.
+      + Each version of GHC requires a specific version of llvm. For ghc-7.8 or ghc-7.10 you need to use llvm-3.5. llvm-3.5 has a bug regarding the ghc calling convention that was fixed in 3.5.2. Make sure you have installed llvm 3.5.2 or higher. In current Debian, this is in unstable.
 
-      + llvm-3.5 has a bug regarding the ghc calling convention. Please use llvm-3.5.2 or llvm-3.6 or higher.
+      + There are settings for llvm versions in `/usr/lib/ghc/settings` and in the top directory of the compiler source. You will need to set
+
+        ("LLVM llc command", "llc-3.5"),  
+        ("LLVM opt command", "opt-3.5")
+ 
+both of these places.
+
+      + ghc-7.6 and ghc-7.8 have bugs preventing building a cross-compiling ghc-7.10. Best results seem to be obtained by using 7.10 for both the host ghc and the compiler source.
 
       + (Gentoo specific) The Raspberry Pi tools that we will use are dynamically linked to 32-bit zlib, so if your host is 64-bit, you need
 
@@ -55,21 +62,21 @@
 
 ## Get GHC Source
 
-  * Download GHC tarball (`ghc-7.8.3-src.tar.xz`) into working directory and unpack:
+  * Download [GHC tarball](https://www.haskell.org/ghc/download) (`ghc-7.10.2-src.tar.xz`) into working directory and unpack:
 
     ```sh
-    tar xJf ghc-7.8.3-src.tar.xz
+    tar xJf ghc-7.10.2-src.tar.xz
     ```
 
-  * Configure the GHC build using the following commands: (This will configure the build such that it uses the installed Raspberry Pi cross tools, and installs the GHC cross tools in `/usr/local/haskell/ghc-7.8.3-arm`).
+  * Configure the GHC build using the following commands: (This will configure the build such that it uses the installed Raspberry Pi cross tools, and installs the GHC cross tools in `/usr/local/haskell/ghc-7.10.2-arm`).
 
     ```sh
-    cd ~/raspberrypi/ghc-7.8.3
-    ./configure --target=arm-linux-gnueabihf --with-gcc=arm-linux-gnueabihf-gcc --prefix=/usr/local/haskell/ghc-7.8.3-arm
+    cd ~/raspberrypi/ghc-7.10.2
+    ./configure --target=arm-linux-gnueabihf --with-gcc=arm-linux-gnueabihf-gcc --prefix=/usr/local/haskell/ghc-7.10.2-arm
     cp mk/build.mk.sample mk/build.mk
     ```
 
-  * Edit `mk/build.mk` and uncomment the line with `BuildFlavour = perf-cross`
+  * Edit `mk/build.mk` and uncomment the line with `BuildFlavour = perf-cross` or `BuildFlavour = quick-cross`, as preferred.
 
 ## Get Raspberry Pi Libraries
 
@@ -139,14 +146,14 @@
   * Start the build with:
 
     ```sh
-    cd ~/raspberrypi/ghc-7.8.3
+    cd ~/raspberrypi/ghc-7.10.2
     make
     ```
 
   * When the build finishes, the cross compiler will be available at:
 
     ```sh
-    ~/raspberrypi/ghc-7.8.3/inplace/bin/ghc-stage1
+    ~/raspberrypi/ghc-7.10.2/inplace/bin/ghc-stage1
     ```
 
   * Install the build cross compiler:
@@ -155,7 +162,7 @@
     sudo make install
     ```
 
-  * The install binary directory, `/usr/local/haskell/ghc-7.8.3-arm/bin` should be added to your shell path so that the compiler and tools are available.
+  * The install binary directory, `/usr/local/haskell/ghc-7.10.2-arm/bin` should be added to your shell path so that the compiler and tools are available.
 
 ## Package cross-install
 

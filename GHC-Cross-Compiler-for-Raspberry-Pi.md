@@ -26,10 +26,12 @@
 
       + There are settings for llvm versions in `/usr/lib/ghc/settings` and in the top directory of the compiler source. You will need to set
 
-        ("LLVM llc command", "llc-3.5"),  
+        ```
+        ("LLVM llc command", "llc-3.5"),
         ("LLVM opt command", "opt-3.5")
+        ```
  
-both of these places.
+        both of these places.
 
       + ghc-7.6 and ghc-7.8 have bugs preventing building a cross-compiling ghc-7.10. Best results seem to be obtained by using 7.10 for both the host ghc and the compiler source.
 

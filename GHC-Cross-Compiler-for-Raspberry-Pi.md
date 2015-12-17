@@ -173,7 +173,7 @@
  
     ```sh
     cabal sandbox init
-    cabal --with-ghc=arm-unknown-linux-gnueabihf-ghc --with-ghc-pkg=arm-unknown-linux-gnueabihf-ghc-pkg --with-ld=arm-linux-gnueabihf-ld install random
+    cabal --with-ghc=arm-unknown-linux-gnueabihf-ghc --with-ghc-pkg=arm-unknown-linux-gnueabihf-ghc-pkg --with-ld=arm-linux-gnueabihf-ld --with-strip=arm-linux-gnueabihf-strip install random
     ```
 
   * Packages that use `hsc2hs` and/or configure scripts ([such as `directory`](https://github.com/haskell/directory/issues/32)) require some additional flags. You may want to use the below as `cabal.config` file in the directory containing your sandbox:
